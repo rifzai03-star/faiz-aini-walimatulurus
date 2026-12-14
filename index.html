@@ -195,22 +195,29 @@
       width: min(calc(100% - 20px), 460px);
       height: 68px;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       align-items: center;
       background: rgba(255,255,255,.96);
       border: 1px solid rgba(24,58,84,.08);
       border-radius: 18px;
       box-shadow: 0 8px 28px rgba(24,58,84,.18);
     }
-    .nav a {
+    .nav a,
+    .nav button {
       color: var(--ink);
       text-decoration: none;
       text-align: center;
       font-size: 9px;
       font-weight: 600;
       letter-spacing: .5px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      font-family: "Montserrat", sans-serif;
     }
-    .nav a::before {
+    .nav a::before,
+    .nav button::before {
       content: attr(data-icon);
       display: block;
       color: var(--gold);
@@ -279,6 +286,76 @@
       box-shadow: 0 8px 20px rgba(24,58,84,.22);
     }
     .opener.hide { display: none; }
+    .modal {
+      position: fixed;
+      z-index: 90;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(24,58,84,.68);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+    .modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-card {
+      position: relative;
+      width: min(390px, 92vw);
+      max-height: 82vh;
+      overflow: auto;
+      padding: 28px 22px 24px;
+      background: var(--paper);
+      border-radius: 12px;
+      box-shadow: 0 18px 48px rgba(0,0,0,.28);
+      text-align: center;
+    }
+    .modal-card h2 {
+      margin: 0 0 18px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+    }
+    .modal-card img {
+      display: block;
+      width: min(280px, 72vw);
+      max-height: 58vh;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+    .modal-close {
+      position: absolute;
+      z-index: 2;
+      top: 8px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .rsvp-button {
+      display: inline-block;
+      margin-top: 6px;
+      border-radius: 999px;
+      padding: 13px 22px;
+      background: var(--ink);
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .modal-note {
+      margin: 14px 0 0;
+      font-size: 12px;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -357,11 +434,31 @@
 
   <nav class="nav" aria-label="Invitation sections">
     <a href="#invitation" data-icon="☎">INVITE</a>
+    <button type="button" data-icon="▤" data-modal="rsvpModal">RSVP</button>
+    <button type="button" data-icon="♢" data-modal="giftModal">GIFT</button>
     <a href="#details" data-icon="⌖">MAP</a>
     <a href="#wishes" data-icon="♡">WISH</a>
     <a href="#gallery" data-icon="▧">GALLERY</a>
     <a href="#details" data-icon="▣">DETAILS</a>
   </nav>
+
+  <div class="modal" id="giftModal" role="dialog" aria-modal="true" aria-label="Money gift QR">
+    <div class="modal-card">
+      <button class="modal-close" type="button" aria-label="Close">&times;</button>
+      <h2>MONEY GIFT</h2>
+      <img src="https://invitez.my/wp-content/uploads/2026/12/MAE_QR_20261213_164931-1.png" alt="Bank QR code">
+    </div>
+  </div>
+
+  <div class="modal" id="rsvpModal" role="dialog" aria-modal="true" aria-label="RSVP">
+    <div class="modal-card">
+      <button class="modal-close" type="button" aria-label="Close">&times;</button>
+      <h2>RSVP</h2>
+      <a class="rsvp-button" href="https://invitez.my/ainikahifaiz/#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjMxIiwidG9nZ2xlIjpmYWxzZX0%3D" target="_blank" rel="noopener">Confirm Attendance</a>
+      <p class="modal-note">Opens the invitation RSVP form.</p>
+    </div>
+  </div>
+
   <script>
     const opener = document.getElementById("opener");
     const openButton = document.getElementById("openInvitation");
@@ -369,6 +466,21 @@
     openButton.addEventListener("click", () => {
       opener.classList.add("opened");
       window.setTimeout(() => opener.classList.add("hide"), 850);
+    });
+
+    document.querySelectorAll("[data-modal]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.getElementById(button.dataset.modal).classList.add("open");
+      });
+    });
+
+    document.querySelectorAll(".modal").forEach((modal) => {
+      modal.querySelector(".modal-close").addEventListener("click", () => {
+        modal.classList.remove("open");
+      });
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) modal.classList.remove("open");
+      });
     });
   </script>
 </body>
