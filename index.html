@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walimatulurus Faiz dan Aini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #183a54;
+      --gold: #b98a43;
+      --paper: #fbfaf6;
+      --mist: #eef3f2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #e5e8e5;
+      font-family: "Montserrat", sans-serif;
+    }
+    .invite {
+      width: min(100%, 480px);
+      margin: 0 auto;
+      background: var(--paper);
+      min-height: 100vh;
+      overflow: hidden;
+      box-shadow: 0 0 35px rgba(24, 58, 84, .12);
+    }
+    section {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      padding: 72px 28px 96px;
+      text-align: center;
+    }
+    .cover {
+      background:
+        linear-gradient(rgba(251,250,246,.18), rgba(251,250,246,.18)),
+        url("https://i.postimg.cc/7hRphKyB/IMG-0010-Original.jpg") center 38% / cover no-repeat;
+      color: white;
+      text-shadow: 0 2px 18px rgba(0,0,0,.35);
+    }
+    .cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(20,44,51,.05), rgba(20,44,51,.2));
+    }
+    .cover-content {
+      position: relative;
+      z-index: 1;
+      align-self: end;
+      margin-bottom: 46px;
+    }
+    .eyebrow {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 12px 0 0;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(58px, 16vw, 78px);
+      font-weight: 400;
+      line-height: 1;
+    }
+    .date {
+      margin-top: 22px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 23px;
+      letter-spacing: 2px;
+    }
+    .intro {
+      background:
+        radial-gradient(circle at 50% 22%, rgba(185,138,67,.08), transparent 180px),
+        var(--paper);
+    }
+    .ornament {
+      color: var(--gold);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      letter-spacing: 8px;
+    }
+    .intro p {
+      max-width: 360px;
+      margin: 28px 0 16px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+    .parents {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      line-height: 1.45;
+    }
+    .parents span { color: var(--gold); }
+    .couple {
+      margin: 22px 0 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 32px;
+      line-height: 1.35;
+    }
+    .couple span { color: var(--gold); }
+    .details {
+      background: var(--mist);
+    }
+    .details-grid {
+      width: 100%;
+      display: grid;
+      gap: 42px;
+    }
+    .detail-label {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .detail-value {
+      margin-top: 10px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      line-height: 1.35;
+    }
+    .time-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 12px;
+    }
+    .time-row strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 24px;
+    }
+    .time-row small {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .gallery {
+      min-height: auto;
+      padding: 24px 18px 78px;
+      background: var(--paper);
+      gap: 14px;
+    }
+    .gallery-title {
+      margin: 36px 0 12px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 30px;
+    }
+    .gallery-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+    .closing {
+      min-height: 58vh;
+      background:
+        linear-gradient(rgba(24,58,84,.78), rgba(24,58,84,.78)),
+        url("https://i.postimg.cc/sgY8ktcq/IMG-3274.jpg") center / cover no-repeat;
+      color: white;
+    }
+    .closing p {
+      max-width: 360px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 21px;
+      line-height: 1.6;
+    }
+    .signature {
+      font-family: "Great Vibes", cursive;
+      font-size: 38px;
+      margin-top: 18px;
+    }
+    .nav {
+      position: fixed;
+      z-index: 20;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      width: min(calc(100% - 20px), 460px);
+      height: 68px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      background: rgba(255,255,255,.96);
+      border: 1px solid rgba(24,58,84,.08);
+      border-radius: 18px;
+      box-shadow: 0 8px 28px rgba(24,58,84,.18);
+    }
+    .nav a {
+      color: var(--ink);
+      text-decoration: none;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .5px;
+    }
+    .nav a::before {
+      content: attr(data-icon);
+      display: block;
+      color: var(--gold);
+      font-size: 20px;
+      line-height: 24px;
+    }
+    @media (min-width: 700px) {
+      .invite { margin: 20px auto; min-height: calc(100vh - 40px); }
+      .nav { bottom: 30px; }
+    }
+    .opener {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        linear-gradient(rgba(24,58,84,.22), rgba(24,58,84,.22)),
+        url("https://i.postimg.cc/7hRphKyB/IMG-0010-Original.jpg") center / cover no-repeat;
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+    .opener.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .opener-card {
+      width: min(320px, 82vw);
+      min-height: 420px;
+      display: grid;
+      align-content: end;
+      justify-items: center;
+      padding: 42px 24px;
+      background: rgba(251,250,246,.94);
+      border: 1px solid rgba(185,138,67,.55);
+      box-shadow: 0 22px 60px rgba(24,58,84,.28);
+      text-align: center;
+    }
+    .opener-card .small {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 15px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .opener-card h2 {
+      margin: 14px 0 8px;
+      font-family: "Great Vibes", cursive;
+      font-size: 52px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .open-button {
+      margin-top: 28px;
+      min-width: 180px;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      background: var(--ink);
+      color: white;
+      font-family: "Montserrat", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(24,58,84,.22);
+    }
+    .opener.hide { display: none; }
+  </style>
+</head>
+<body>
+  <div class="opener" id="opener" role="dialog" aria-label="Open wedding invitation">
+    <div class="opener-card">
+      <div class="small">The wedding of</div>
+      <h2>Faiz &amp; Aini</h2>
+      <div class="date">16 January 2027</div>
+      <button class="open-button" id="openInvitation" type="button">BUKA UNDANGAN</button>
+    </div>
+  </div>
+
+  <main class="invite">
+    <section class="cover" id="home">
+      <div class="cover-content">
+        <div class="eyebrow">Walimatulurus</div>
+        <h1>Faiz &amp; Aini</h1>
+        <div class="date">16 January 2027</div>
+      </div>
+    </section>
+
+    <section class="intro" id="invitation">
+      <div>
+        <div class="ornament">✦</div>
+        <p>Assalamualaikum &amp; Salam Sejahtera, kami</p>
+        <div class="parents">
+          Tuan Haji Zainuddin Hussain<br>
+          <span>&amp;</span><br>
+          Puan Hajah Fatimah Zawiyah
+        </div>
+        <p>menjemput<br>Dato’/Datin, Tuan/Puan, Encik/Cik<br>ke walimatulurus anakanda kami</p>
+        <div class="couple">
+          Muhammad Faiz bin Zainuddin<br>
+          <span>&amp;</span><br>
+          Aini Nasriyyah binti Sulong
+        </div>
+      </div>
+    </section>
+
+    <section class="details" id="details">
+      <div class="details-grid">
+        <div>
+          <div class="detail-label">Tarikh / Date</div>
+          <div class="detail-value">16 January 2027</div>
+        </div>
+        <div>
+          <div class="detail-label">Atur Cara / Itinerary</div>
+          <div class="time-row">
+            <div><strong>11:00 AM</strong><small>Jamuan</small></div>
+            <div><strong>12:00 PM</strong><small>Ketibaan</small></div>
+            <div><strong>4:00 PM</strong><small>Tamat</small></div>
+          </div>
+        </div>
+        <div>
+          <div class="detail-label">Lokasi / Location</div>
+          <div class="detail-value">Dewan Banquet FAMA<br>Persiaran RTC<br>31600 Gopeng, Perak</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="gallery-title">FaiznikahiAini</div>
+      <div class="gallery-grid">
+        <img src="https://i.postimg.cc/7hRphKyB/IMG-0010-Original.jpg" alt="Faiz and Aini">
+        <img src="https://i.postimg.cc/sgY8ktcq/IMG-3274.jpg" alt="Wedding portrait">
+      </div>
+    </section>
+
+    <section class="closing" id="wishes">
+      <div>
+        <p>Semoga dengan kehadiran anda dapat memeriahkan lagi majlis kami.</p>
+        <div class="signature">Faiz &amp; Aini</div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="Invitation sections">
+    <a href="#invitation" data-icon="☎">INVITE</a>
+    <a href="#details" data-icon="⌖">MAP</a>
+    <a href="#wishes" data-icon="♡">WISH</a>
+    <a href="#gallery" data-icon="▧">GALLERY</a>
+    <a href="#details" data-icon="▣">DETAILS</a>
+  </nav>
+  <script>
+    const opener = document.getElementById("opener");
+    const openButton = document.getElementById("openInvitation");
+
+    openButton.addEventListener("click", () => {
+      opener.classList.add("opened");
+      window.setTimeout(() => opener.classList.add("hide"), 850);
+    });
+  </script>
+</body>
+</html>
